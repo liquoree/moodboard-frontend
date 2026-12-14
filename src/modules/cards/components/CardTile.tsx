@@ -3,10 +3,10 @@ import { BookmarkPlus, ImageIcon } from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/modules/auth';
 import { SaveDialog } from '@/modules/collections';
-import { mediaUrl } from '../../../shared/api/client.ts';
-import { routes } from '../../../shared/config/routes.ts';
-import type { Card } from '../types/card.types.ts';
-import { LikeButton } from './LikeButton.tsx';
+import { mediaUrl } from '@/shared/api/client';
+import { routes } from '@/shared/config/routes';
+import type { Card } from '../types/card.types';
+import { LikeButton } from './LikeButton';
 import s from './CardTile.module.scss';
 
 export function CardGrid({ cards }: { cards: Card[] }) {
@@ -15,12 +15,16 @@ export function CardGrid({ cards }: { cards: Card[] }) {
 
 export function CardTile({ card }: { card: Card }) {
   const [saveOpen, setSaveOpen] = useState(false);
+  const [imageFailed, setImageFailed] = useState(false);
   const { isAuthenticated } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
 
   const openSave = () => {
-    if (!isAuthenticated) { void navigate(routes.login, { state: { from: location.pathname } }); return; }
+    if (!isAuthenticated) {
+      void navigate(routes.login, { state: { from: location.pathname } });
+      return;
+    }
     setSaveOpen(true);
   };
 
@@ -28,14 +32,24 @@ export function CardTile({ card }: { card: Card }) {
     <article className={s.tile}>
       <div className={s.media}>
         <Link to={routes.card(card.id)} aria-label={`Открыть карточку «${card.title}»`}>
-          {card.preview_url ? (
-            <img className={s.image} src={mediaUrl(card.preview_url)} alt={card.title} loading="lazy"
-              width={card.width} height={card.height} />
-          ) : <div className={s.imageMissing}><ImageIcon size={38} /></div>}
+          {card.preview_url && !imageFailed ? (
+            <img
+              className={s.image}
+              src={mediaUrl(card.preview_url)}
+              alt={card.title}
+              loading="lazy"
+              decoding="async"
+              width={card.width}
+              height={card.height}
+              onError={() => setImageFailed(true)}
+            />
+          ) : <div className={s.imageMissing}><ImageIcon size={38} aria-hidden="true" /></div>}
         </Link>
-        <div className={s.hoverActions}><button type="button" className={s.hoverButton} onClick={openSave}>
-          <BookmarkPlus size={16} /> Сохранить
-        </button></div>
+        <div className={s.hoverActions}>
+          <button type="button" className={s.hoverButton} onClick={openSave}>
+            <BookmarkPlus size={16} aria-hidden="true" /> Сохранить
+          </button>
+        </div>
       </div>
       <div className={s.body}>
         <Link className={s.title} to={routes.card(card.id)}>{card.title}</Link>
@@ -45,9 +59,11 @@ export function CardTile({ card }: { card: Card }) {
         </Link>
         {card.description && <p className={s.description}>{card.description}</p>}
         <div className={s.foot}>
-          <div className={s.footTags}>{card.tags.slice(0, 2).map((tag) => (
-            <Link className={s.tag} key={tag} to={routes.tag(tag)}>#{tag}</Link>
-          ))}</div>
+          <div className={s.footTags}>
+            {card.tags.slice(0, 2).map((tag) => (
+              <Link className={s.tag} key={tag} to={routes.tag(tag)}>#{tag}</Link>
+            ))}
+          </div>
           <LikeButton id={card.id} count={card.likes_count} />
         </div>
       </div>

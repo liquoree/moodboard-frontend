@@ -1,0 +1,17 @@
+@use '../../../shared/styles/tokens' as t;
+
+.sentinel { height: 1px; }
+.loadMore { display: flex; justify-content: center; padding: 22px 0; }
+.bottomError {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid t.$border;
+  border-radius: 12px;
+  background: white;
+  color: t.$text-secondary;
+  font-size: 0.85rem;
+}

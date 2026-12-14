@@ -1,7 +1,7 @@
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
-import { routes } from '../../../shared/config/routes.ts';
-import { Loading } from '../../../shared/ui';
-import { useAuth } from '../context/AuthProvider.tsx';
+import { routes } from '@/shared/config/routes';
+import { Loading } from '@/shared/ui';
+import { useAuth } from '../context/useAuth';
 
 export function RequireAuth() {
   const { isAuthenticated, isLoading } = useAuth();
