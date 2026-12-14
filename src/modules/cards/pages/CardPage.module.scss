@@ -1,0 +1,23 @@
+@use '../../../shared/styles/tokens' as t;
+@use '../../../shared/styles/mixins' as m;
+
+.back { display: inline-flex; gap: 7px; align-items: center; margin-bottom: 24px; color: t.$text-secondary; font-size: 0.85rem; font-weight: 650; &:hover { color: t.$blue-600; } }
+.hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(340px, 0.9fr); gap: 36px; align-items: start; }
+.media { overflow: hidden; border-radius: 24px; background: linear-gradient(160deg, t.$blue-50, t.$blue-100); box-shadow: t.$shadow-md; }
+.media img { display: block; width: 100%; max-height: 690px; object-fit: contain; }
+.mediaMissing { min-height: 380px; display: grid; place-items: center; color: t.$blue-400; }
+.body { background: white; border: 1px solid t.$border; border-radius: 24px; padding: 32px; }
+.title { margin: 8px 0 16px; font-size: clamp(1.7rem, 3vw, 2.8rem); line-height: 1.14; letter-spacing: -0.05em; overflow-wrap: anywhere; }
+.author { display: flex; align-items: center; gap: 12px; color: t.$text; margin-bottom: 26px; font-size: 0.89rem; font-weight: 650; &:hover { color: t.$blue-600; } }
+.avatar { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: t.$blue-50; color: t.$blue-600; font-weight: 750; }
+.date { display: block; font-size: 0.76rem; font-weight: 400; color: t.$text-muted; margin-top: 3px; }
+.description { white-space: pre-wrap; color: t.$text-secondary; line-height: 1.7; font-size: 0.93rem; margin: 0 0 24px; }
+.tagList { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.tag { display: inline-flex; padding: 9px 13px; border-radius: 99px; font-size: 0.77rem; background: t.$blue-50; color: t.$blue-700; font-weight: 700; }
+.actions { display: flex; flex-wrap: wrap; gap: 9px; }
+.likes { display: flex; align-items: center; gap: 6px; margin-bottom: 18px; color: t.$text-secondary; }
+.related { padding-top: 68px; }
+.related h2 { margin: 0 0 22px; font-size: 1.45rem; letter-spacing: -0.035em; }
+.note { color: t.$text-muted; font-size: 0.75rem; margin-top: 20px; }
+@include m.tablet { .hero { grid-template-columns: minmax(0, 1fr); gap: 18px; } .body { padding: 24px; } }
+@include m.mobile { .media, .body { border-radius: 16px; } .body { padding: 20px; } .related { padding-top: 40px; } }

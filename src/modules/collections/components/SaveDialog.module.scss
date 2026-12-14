@@ -1,0 +1,14 @@
+@use '../../../shared/styles/tokens' as t;
+
+.list { display: grid; gap: 8px; max-height: 270px; overflow: auto; margin-bottom: 16px; }
+.item {
+  width: 100%; display: flex; gap: 12px; align-items: center; padding: 12px; border: 1px solid t.$border;
+  border-radius: 12px; background: white; text-align: left; color: t.$text;
+  &:hover { background: t.$blue-50; border-color: t.$blue-200; }
+  strong { display: block; font-size: 0.9rem; }
+  span { font-size: 0.75rem; color: t.$text-secondary; }
+}
+.icon { display: grid; place-items: center; flex-shrink: 0; width: 42px; height: 42px; border-radius: 10px; background: t.$blue-50; color: t.$blue-600; }
+.foot { padding-top: 16px; border-top: 1px solid t.$border; display: flex; gap: 8px; }
+.foot > input { min-width: 0; flex: 1; padding: 10px 12px; border: 1px solid t.$border; border-radius: 10px; }
+.success { color: t.$success; font-size: 0.85rem; }

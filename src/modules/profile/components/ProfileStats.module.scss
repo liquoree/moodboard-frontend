@@ -1,0 +1,11 @@
+@use '../../../shared/styles/tokens' as t;
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 30px; }
+.stat { display: grid; gap: 5px; background: white; padding: 22px; border: 1px solid t.$border; border-radius: 15px; }
+.stat strong { font-size: 1.5rem; }
+.stat span { font-size: 0.8rem; color: t.$text-secondary; }
+@media (max-width: 640px) {
+  .grid { gap: 8px; }
+  .stat { padding: 15px 10px; }
+  .stat strong { font-size: 1.2rem; }
+  .stat span { font-size: 0.69rem; }
+}
