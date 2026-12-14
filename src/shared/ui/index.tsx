@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { AlertCircle, ImageOff, LoaderCircle, X } from 'lucide-react';
 import s from './ui.module.scss';
 
@@ -47,7 +48,9 @@ type EmptyStateProps = { title: string; description: string; children?: ReactNod
 export function EmptyState({ title, description, children }: EmptyStateProps) {
   return (
     <div className={s.status}>
-      <div className={s.statusIcon}><ImageOff size={23} /></div>
+      <div className={s.statusIcon}>
+        <ImageOff size={23} />
+      </div>
       <h3>{title}</h3>
       <p>{description}</p>
       {children}
@@ -59,16 +62,26 @@ export function ErrorState({ error, onRetry }: { error: unknown; onRetry?: () =>
   const message = error instanceof Error ? error.message : 'Произошла непредвиденная ошибка.';
   return (
     <div className={s.status} role="alert">
-      <div className={s.statusIcon}><AlertCircle size={23} /></div>
+      <div className={s.statusIcon}>
+        <AlertCircle size={23} />
+      </div>
       <h3>Не удалось загрузить данные</h3>
       <p>{message}</p>
-      {onRetry && <Button variant="outline" onClick={onRetry}>Повторить</Button>}
+      {onRetry && (
+        <Button variant="outline" onClick={onRetry}>
+          Повторить
+        </Button>
+      )}
     </div>
   );
 }
 
 export function Alert({ children }: { children: ReactNode }) {
-  return <div className={s.alert} role="alert">{children}</div>;
+  return (
+    <div className={s.alert} role="alert">
+      {children}
+    </div>
+  );
 }
 
 const focusableSelector = [
@@ -123,10 +136,13 @@ export function Modal({ title, onClose, children }: { title: string; onClose: ()
     };
   }, []);
 
-  return (
-    <div className={s.overlay} onMouseDown={(event) => {
-      if (event.target === event.currentTarget) closeRef.current();
-    }}>
+  return createPortal(
+    <div
+      className={s.overlay}
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) closeRef.current();
+      }}
+    >
       <section ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={titleId} className={s.dialog}>
         <div className={s.dialogHead}>
           <h2 id={titleId}>{title}</h2>
@@ -136,6 +152,7 @@ export function Modal({ title, onClose, children }: { title: string; onClose: ()
         </div>
         {children}
       </section>
-    </div>
+    </div>,
+    document.body,
   );
 }

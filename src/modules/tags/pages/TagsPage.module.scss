@@ -1,10 +1,55 @@
 @use '../../../shared/styles/tokens' as t;
 @use '../../../shared/styles/mixins' as m;
 
-.head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 32px; }
-.search { width: 300px; max-width: 100%; height: 44px; border: 1px solid t.$border; border-radius: 11px; background: white; padding: 0 15px; outline: 0; &:focus { border-color: t.$blue-400; } }
-.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-.back { color: t.$blue-600; font-weight: 700; font-size: 0.85rem; }
-@include m.desktop { .grid { grid-template-columns: repeat(3, 1fr); } }
-@include m.tablet { .grid { grid-template-columns: repeat(2, 1fr); } }
-@include m.mobile { .head { align-items: stretch; flex-direction: column; } .search { width: 100%; } .grid { gap: 10px; }  }
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+.search {
+  width: 300px;
+  max-width: 100%;
+  height: 44px;
+  border: 1px solid t.$border;
+  border-radius: 11px;
+  background: white;
+  padding: 0 15px;
+  outline: 0;
+  &:focus {
+    border-color: t.$blue-400;
+  }
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.back {
+  color: t.$blue-600;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+@include m.desktop {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@include m.tablet {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@include m.mobile {
+  .head {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .search {
+    width: 100%;
+  }
+  .grid {
+    gap: 10px;
+  }
+}

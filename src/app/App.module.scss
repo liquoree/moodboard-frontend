@@ -1,10 +1,44 @@
 @use '../shared/styles/tokens' as t;
 @use '../shared/styles/mixins' as m;
 
-.app { min-height: 100dvh; display: flex; flex-direction: column; }
-.content { flex: 1; }
-.footer { background: white; border-top: 1px solid t.$border; }
-.footerInner { @include m.container; min-height: 86px; display: flex; justify-content: space-between; align-items: center; gap: 18px; color: t.$text-muted; font-size: 0.8rem; }
-.footerInner > div { display: flex; flex-wrap: wrap; gap: 22px; }
-.footerInner a { color: t.$text-secondary; &:hover { color: t.$blue-600; } }
-@include m.mobile { .footerInner { align-items: flex-start; flex-direction: column; justify-content: center; padding-block: 20px; } }
+.app {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+.content {
+  flex: 1;
+}
+.footer {
+  background: white;
+  border-top: 1px solid t.$border;
+}
+.footerInner {
+  @include m.container;
+  min-height: 86px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  color: t.$text-muted;
+  font-size: 0.8rem;
+}
+.footerInner > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+.footerInner a {
+  color: t.$text-secondary;
+  &:hover {
+    color: t.$blue-600;
+  }
+}
+@include m.mobile {
+  .footerInner {
+    align-items: flex-start;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: 20px;
+  }
+}

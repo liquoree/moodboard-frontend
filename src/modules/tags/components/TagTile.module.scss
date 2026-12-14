@@ -1,7 +1,43 @@
 @use '../../../shared/styles/tokens' as t;
-.tag { display: flex; flex-direction: column; gap: 16px; min-height: 152px; padding: 22px; border: 1px solid t.$border; border-radius: 20px; background: white; box-shadow: t.$shadow-sm; transition: 0.2s; }
-.tag:hover { border-color: t.$blue-200; transform: translateY(-2px); box-shadow: t.$shadow-md; }
-.icon { width: 39px; height: 39px; display: grid; place-items: center; border-radius: 12px; background: t.$blue-50; color: t.$blue-600; }
-.title { font-size: 1rem; font-weight: 760; overflow-wrap: anywhere; }
-.count { color: t.$text-secondary; font-size: 0.78rem; margin-top: 5px; }
-@media (max-width: 640px) { .tag { min-height: 133px; padding: 15px; } }
+.tag {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 152px;
+  padding: 22px;
+  border: 1px solid t.$border;
+  border-radius: 20px;
+  background: white;
+  box-shadow: t.$shadow-sm;
+  transition: 0.2s;
+}
+.tag:hover {
+  border-color: t.$blue-200;
+  transform: translateY(-2px);
+  box-shadow: t.$shadow-md;
+}
+.icon {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: t.$blue-50;
+  color: t.$blue-600;
+}
+.title {
+  font-size: 1rem;
+  font-weight: 760;
+  overflow-wrap: anywhere;
+}
+.count {
+  color: t.$text-secondary;
+  font-size: 0.78rem;
+  margin-top: 5px;
+}
+@media (max-width: 640px) {
+  .tag {
+    min-height: 133px;
+    padding: 15px;
+  }
+}

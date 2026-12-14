@@ -23,4 +23,13 @@ export interface LikeState {
   likes_count: number;
 }
 
-export type CardFilters = { q?: string; tag?: string; author_id?: string; cursor?: string; limit?: number };
+export type CardSort = 'newest' | 'oldest' | 'popular';
+
+export type CardFilters = {
+  q?: string;
+  tag?: string;
+  author_id?: string;
+  cursor?: string;
+  limit?: number;
+  sort?: CardSort;
+};

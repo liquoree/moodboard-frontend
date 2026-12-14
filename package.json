@@ -9,11 +9,15 @@
     "preview": "vite preview",
     "typecheck": "tsc -b --pretty",
     "lint": "eslint .",
-    "format": "prettier --write ../../AppData/Local/Temp",
-    "format:check": "prettier --check ../../AppData/Local/Temp",
-    "test": "vitest run",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run src",
     "check:architecture": "node scripts/check-module-boundaries.mjs",
-    "check": "npm run check:architecture && npm run typecheck && npm run lint && npm run test && npm run build"
+    "check": "npm run check:architecture && npm run typecheck && npm run lint && npm run test && npm run test:api-tools && npm run build",
+    "smoke:api": "node scripts/check-api.mjs",
+    "test:integration": "node scripts/test-api-flow.mjs",
+    "demo:seed": "node scripts/seed-demo.mjs",
+    "test:api-tools": "node --test scripts/tests/*.test.mjs"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.108.7",
@@ -35,7 +39,7 @@
     "eslint-plugin-react-refresh": "^0.4.20",
     "globals": "^16.0.0",
     "jsdom": "^26.1.0",
-    "prettier": "^3.6.0",
+    "prettier": "^3.10.3",
     "sass": "^1.90.0",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.35.0",

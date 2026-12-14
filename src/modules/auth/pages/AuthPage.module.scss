@@ -1,19 +1,111 @@
 @use '../../../shared/styles/tokens' as t;
 @use '../../../shared/styles/mixins' as m;
 
-.wrap { display: grid; place-items: center; padding: 56px 20px 90px; }
-.card { width: min(100%, 950px); display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; background: white; border: 1px solid t.$border; border-radius: 28px; box-shadow: t.$shadow-md; }
-.aside { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; padding: 50px; background: linear-gradient(140deg, #cce5ff 0%, #76b4fa 62%, #438be8 100%); overflow: hidden; min-height: 560px; }
-.orbOne, .orbTwo { position: absolute; border-radius: 50%; background: rgb(255 255 255 / 28%); }
-.orbOne { width: 360px; height: 360px; top: -100px; right: -120px; }
-.orbTwo { width: 230px; height: 230px; top: 150px; left: -90px; }
-.aside h2 { font-size: 2.65rem; line-height: 1.12; color: #133a70; max-width: 310px; letter-spacing: -0.06em; margin: 0; z-index: 1; }
-.aside p { color: #245c98; line-height: 1.65; max-width: 290px; margin: 0; z-index: 1; }
-.formArea { padding: 52px 48px; display: flex; flex-direction: column; justify-content: center; }
-.title { font-size: 2rem; letter-spacing: -0.045em; margin: 10px 0 10px; }
-.description { color: t.$text-secondary; font-size: 0.9rem; line-height: 1.55; margin: 0 0 30px; }
-.form { display: grid; gap: 17px; }
-.foot { color: t.$text-secondary; font-size: 0.84rem; margin-top: 24px; text-align: center; }
-.foot a { color: t.$blue-600; font-weight: 750; }
-@include m.tablet { .card { grid-template-columns: 1fr; max-width: 490px; } .aside { display: none; } }
-@include m.mobile { .wrap { padding: 22px 16px 70px; } .formArea { padding: 30px 24px; } }
+.wrap {
+  display: grid;
+  place-items: center;
+  padding: 56px 20px 90px;
+}
+.card {
+  width: min(100%, 950px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  background: white;
+  border: 1px solid t.$border;
+  border-radius: 28px;
+  box-shadow: t.$shadow-md;
+}
+.aside {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 14px;
+  padding: 50px;
+  background: linear-gradient(140deg, #cce5ff 0%, #76b4fa 62%, #438be8 100%);
+  overflow: hidden;
+  min-height: 560px;
+}
+.orbOne,
+.orbTwo {
+  position: absolute;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 28%);
+}
+.orbOne {
+  width: 360px;
+  height: 360px;
+  top: -100px;
+  right: -120px;
+}
+.orbTwo {
+  width: 230px;
+  height: 230px;
+  top: 150px;
+  left: -90px;
+}
+.aside h2 {
+  font-size: 2.65rem;
+  line-height: 1.12;
+  color: #133a70;
+  max-width: 310px;
+  letter-spacing: -0.06em;
+  margin: 0;
+  z-index: 1;
+}
+.aside p {
+  color: #245c98;
+  line-height: 1.65;
+  max-width: 290px;
+  margin: 0;
+  z-index: 1;
+}
+.formArea {
+  padding: 52px 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.title {
+  font-size: 2rem;
+  letter-spacing: -0.045em;
+  margin: 10px 0 10px;
+}
+.description {
+  color: t.$text-secondary;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  margin: 0 0 30px;
+}
+.form {
+  display: grid;
+  gap: 17px;
+}
+.foot {
+  color: t.$text-secondary;
+  font-size: 0.84rem;
+  margin-top: 24px;
+  text-align: center;
+}
+.foot a {
+  color: t.$blue-600;
+  font-weight: 750;
+}
+@include m.tablet {
+  .card {
+    grid-template-columns: 1fr;
+    max-width: 490px;
+  }
+  .aside {
+    display: none;
+  }
+}
+@include m.mobile {
+  .wrap {
+    padding: 22px 16px 70px;
+  }
+  .formArea {
+    padding: 30px 24px;
+  }
+}

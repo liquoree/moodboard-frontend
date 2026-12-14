@@ -3,6 +3,5 @@ export function compactCount(count: number): string {
 }
 
 export function formatDate(date: string): string {
-  return new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' })
-    .format(new Date(date));
+  return new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(date));
 }

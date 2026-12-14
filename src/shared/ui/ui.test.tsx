@@ -9,7 +9,12 @@ afterEach(() => {
 
 describe('shared UI', () => {
   it('creates distinct field ids for inputs with the same name', () => {
-    render(<><Field name="title" label="Первое название" /><Field name="title" label="Второе название" /></>);
+    render(
+      <>
+        <Field name="title" label="Первое название" />
+        <Field name="title" label="Второе название" />
+      </>,
+    );
     expect(screen.getByLabelText('Первое название').id).not.toBe(screen.getByLabelText('Второе название').id);
   });
 
@@ -21,7 +26,11 @@ describe('shared UI', () => {
 
   it('closes the dialog with Escape and keeps the background from scrolling', () => {
     const onClose = vi.fn();
-    render(<Modal title="Новая коллекция" onClose={onClose}><button>Сохранить</button></Modal>);
+    render(
+      <Modal title="Новая коллекция" onClose={onClose}>
+        <button>Сохранить</button>
+      </Modal>,
+    );
     expect(screen.getByRole('dialog', { name: 'Новая коллекция' })).toBeInTheDocument();
     expect(document.body.style.overflow).toBe('hidden');
     fireEvent.keyDown(document, { key: 'Escape' });
@@ -32,7 +41,11 @@ describe('shared UI', () => {
     const trigger = document.createElement('button');
     document.body.appendChild(trigger);
     trigger.focus();
-    const { unmount } = render(<Modal title="Добавить" onClose={() => undefined}>Содержимое</Modal>);
+    const { unmount } = render(
+      <Modal title="Добавить" onClose={() => undefined}>
+        Содержимое
+      </Modal>,
+    );
     expect(screen.getByRole('button', { name: 'Закрыть' })).toHaveFocus();
     unmount();
     expect(trigger).toHaveFocus();
@@ -41,7 +54,11 @@ describe('shared UI', () => {
   });
 
   it('keeps focus inside the modal when tabbing', () => {
-    render(<Modal title="Редактирование" onClose={() => undefined}><button>Сохранить</button></Modal>);
+    render(
+      <Modal title="Редактирование" onClose={() => undefined}>
+        <button>Сохранить</button>
+      </Modal>,
+    );
     const close = screen.getByRole('button', { name: 'Закрыть' });
     const save = screen.getByRole('button', { name: 'Сохранить' });
     close.focus();

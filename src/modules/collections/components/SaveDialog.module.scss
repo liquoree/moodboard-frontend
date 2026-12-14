@@ -1,14 +1,163 @@
 @use '../../../shared/styles/tokens' as t;
 
-.list { display: grid; gap: 8px; max-height: 270px; overflow: auto; margin-bottom: 16px; }
-.item {
-  width: 100%; display: flex; gap: 12px; align-items: center; padding: 12px; border: 1px solid t.$border;
-  border-radius: 12px; background: white; text-align: left; color: t.$text;
-  &:hover { background: t.$blue-50; border-color: t.$blue-200; }
-  strong { display: block; font-size: 0.9rem; }
-  span { font-size: 0.75rem; color: t.$text-secondary; }
+.hint {
+  margin: -4px 0 16px;
+  color: t.$text-secondary;
+  font-size: 0.84rem;
+  line-height: 1.5;
 }
-.icon { display: grid; place-items: center; flex-shrink: 0; width: 42px; height: 42px; border-radius: 10px; background: t.$blue-50; color: t.$blue-600; }
-.foot { padding-top: 16px; border-top: 1px solid t.$border; display: flex; gap: 8px; }
-.foot > input { min-width: 0; flex: 1; padding: 10px 12px; border: 1px solid t.$border; border-radius: 10px; }
-.success { color: t.$success; font-size: 0.85rem; }
+.list {
+  display: grid;
+  gap: 9px;
+  max-height: 300px;
+  overflow-y: auto;
+  margin-bottom: 16px;
+}
+.item {
+  width: 100%;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid t.$border;
+  border-radius: 13px;
+  background: white;
+  text-align: left;
+  color: t.$text;
+  transition:
+    background 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+  &:hover:not(:disabled) {
+    background: t.$blue-50;
+    border-color: t.$blue-200;
+  }
+  &:disabled {
+    cursor: default;
+  }
+  strong {
+    display: block;
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+  }
+  .itemInfo > span {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.75rem;
+    color: t.$text-secondary;
+  }
+}
+.saved {
+  background: t.$blue-50;
+  border-color: t.$blue-400;
+  box-shadow: inset 0 0 0 1px t.$blue-100;
+}
+.icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: t.$blue-50;
+  color: t.$blue-600;
+}
+.itemInfo {
+  flex: 1;
+  min-width: 0;
+}
+.savedStatus {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 5px;
+  color: t.$blue-700;
+  font-size: 0.76rem;
+  font-weight: 650;
+}
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 25px 20px;
+  margin-bottom: 16px;
+  border: 1px dashed t.$border;
+  border-radius: 14px;
+  text-align: center;
+  > svg {
+    color: t.$blue-600;
+  }
+  > strong {
+    font-size: 0.95rem;
+  }
+  > span {
+    color: t.$text-secondary;
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+}
+.queryError {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.foot {
+  padding-top: 14px;
+  border-top: 1px solid t.$border;
+}
+.createToggle {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 11px 4px;
+  border: 0;
+  background: transparent;
+  color: t.$blue-700;
+  font-size: 0.91rem;
+  font-weight: 650;
+  &:hover {
+    color: t.$blue-500;
+  }
+}
+.createForm {
+  display: grid;
+  gap: 10px;
+}
+.label {
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+.createForm input {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 13px;
+  border: 1px solid t.$border;
+  border-radius: 10px;
+  color: t.$text;
+  &:focus {
+    outline: 2px solid t.$blue-200;
+    border-color: t.$blue-400;
+  }
+}
+.privateHint {
+  margin: 0;
+  color: t.$text-muted;
+  font-size: 0.77rem;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 6px;
+}
+@media (max-width: 420px) {
+  .savedStatus span {
+    display: none;
+  }
+  .actions > button {
+    flex: 1;
+  }
+}

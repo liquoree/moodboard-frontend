@@ -17,46 +17,61 @@ import s from './App.module.scss';
 
 function ScrollRestoration() {
   const { pathname } = useLocation();
-  useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }); }, [pathname]);
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [pathname]);
   return null;
 }
 
 function AppLayout() {
-  return <div className={s.app}>
-    <ScrollRestoration />
-    <Header />
-    <div className={s.content}><Outlet /></div>
-    <footer className={s.footer}><div className={s.footerInner}>
-      <span>© {new Date().getFullYear()} Moodboard. Место для новых идей.</span>
-      <div><Link to={routes.home}>Главная</Link><Link to={routes.tags}>Теги</Link>
-        <Link to={routes.collections}>Коллекции</Link></div>
-    </div></footer>
-  </div>;
+  return (
+    <div className={s.app}>
+      <ScrollRestoration />
+      <Header />
+      <div className={s.content}>
+        <Outlet />
+      </div>
+      <footer className={s.footer}>
+        <div className={s.footerInner}>
+          <span>© {new Date().getFullYear()} Moodboard. Место для новых идей.</span>
+          <div>
+            <Link to={routes.home}>Главная</Link>
+            <Link to={routes.tags}>Теги</Link>
+            <Link to={routes.collections}>Коллекции</Link>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
 }
 
-const router = createBrowserRouter([{
-  element: <AppLayout />,
-  children: [
-    { path: routes.home, element: <HomePage /> },
-    { path: routes.tags, element: <TagsPage /> },
-    { path: '/tags/:name', element: <TagPage /> },
-    { path: '/cards/:cardId', element: <CardPage /> },
-    { path: routes.collections, element: <CollectionsPage /> },
-    { path: '/collections/:collectionId', element: <CollectionPage /> },
-    { path: '/profile/:username', element: <ProfilePage /> },
-    { path: routes.login, element: <LoginPage /> },
-    { path: routes.register, element: <RegisterPage /> },
-    {
-      element: <RequireAuth />,
-      children: [
-        { path: routes.upload, element: <UploadPage /> },
-        { path: routes.myCards, element: <MyCardsPage /> },
-        { path: '/cards/:cardId/edit', element: <CardEditPage /> },
-        { path: routes.editProfile, element: <ProfileEditPage /> },
-      ],
-    },
-    { path: '*', element: <NotFoundPage /> },
-  ],
-}]);
+const router = createBrowserRouter([
+  {
+    element: <AppLayout />,
+    children: [
+      { path: routes.home, element: <HomePage /> },
+      { path: routes.tags, element: <TagsPage /> },
+      { path: '/tags/:name', element: <TagPage /> },
+      { path: '/cards/:cardId', element: <CardPage /> },
+      { path: routes.collections, element: <CollectionsPage /> },
+      { path: '/collections/:collectionId', element: <CollectionPage /> },
+      { path: '/profile/:username', element: <ProfilePage /> },
+      { path: routes.login, element: <LoginPage /> },
+      { path: routes.register, element: <RegisterPage /> },
+      {
+        element: <RequireAuth />,
+        children: [
+          { path: routes.upload, element: <UploadPage /> },
+          { path: routes.myCards, element: <MyCardsPage /> },
+          { path: '/cards/:cardId/edit', element: <CardEditPage /> },
+          { path: routes.editProfile, element: <ProfileEditPage /> },
+        ],
+      },
+      { path: '*', element: <NotFoundPage /> },
+    ],
+  },
+]);
 
-export function App() { return <RouterProvider router={router} />; }
+export function App() {
+  return <RouterProvider router={router} />;
+}

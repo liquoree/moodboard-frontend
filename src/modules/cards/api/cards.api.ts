@@ -5,13 +5,14 @@ import type { CardFilters } from '../types/card.types.ts';
 
 export const cardApi = {
   list: (filters: CardFilters = {}) => apiRequest<CardPage>(`/cards${queryString(filters)}`),
-  byTag: (name: string, cursor?: string) => apiRequest<CardPage>(
-    `/tags/${encodeURIComponent(name)}/cards${queryString({ cursor, limit: 20 })}`,
-  ),
+  byTag: (name: string, cursor?: string) =>
+    apiRequest<CardPage>(`/tags/${encodeURIComponent(name)}/cards${queryString({ cursor, limit: 20 })}`),
   get: (id: string) => apiRequest<Card>(`/cards/${id}`),
   mine: (cursor?: string) => apiRequest<CardPage>(`/cards/mine${queryString({ cursor, limit: 20 })}`),
+  liked: (cursor?: string) => apiRequest<CardPage>(`/cards/liked${queryString({ cursor, limit: 20 })}`),
   like: (id: string) => apiRequest<LikeState>(`/cards/${id}/like`, { method: 'PUT' }),
   unlike: (id: string) => apiRequest<LikeState>(`/cards/${id}/like`, { method: 'DELETE' }),
+  likeState: (id: string) => apiRequest<LikeState>(`/cards/${id}/like`),
 };
 
 export const cardManageApi = {

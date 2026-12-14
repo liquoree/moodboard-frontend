@@ -56,7 +56,9 @@ export function Header() {
           <span>moodboard</span>
         </Link>
 
-        <div className={s.desktopSearch}><SearchBar /></div>
+        <div className={s.desktopSearch}>
+          <SearchBar />
+        </div>
 
         <nav className={s.navigation} aria-label="Основная навигация">
           <NavLink className={({ isActive }) => `${s.navLink} ${isActive ? s.active : ''}`} to={routes.tags}>
@@ -70,7 +72,9 @@ export function Header() {
               <ImagePlus size={16} aria-hidden="true" /> Загрузить
             </Link>
           ) : (
-            <Link to={routes.login} className={s.uploadLink}>Войти</Link>
+            <Link to={routes.login} className={s.uploadLink}>
+              Войти
+            </Link>
           )}
         </nav>
 
@@ -100,8 +104,12 @@ export function Header() {
         aria-label="Мобильная навигация"
         inert={!menuOpen}
       >
-        <NavLink to={routes.home} onClick={() => setMenuOpen(false)}><LayoutGrid size={18} /> Главная</NavLink>
-        <NavLink to={routes.tags} onClick={() => setMenuOpen(false)}><Tags size={18} /> Теги</NavLink>
+        <NavLink to={routes.home} onClick={() => setMenuOpen(false)}>
+          <LayoutGrid size={18} /> Главная
+        </NavLink>
+        <NavLink to={routes.tags} onClick={() => setMenuOpen(false)}>
+          <Tags size={18} /> Теги
+        </NavLink>
         <NavLink to={routes.collections} onClick={() => setMenuOpen(false)}>
           <Bookmark size={18} /> Коллекции
         </NavLink>
@@ -113,16 +121,22 @@ export function Header() {
             <NavLink to={routes.upload} onClick={() => setMenuOpen(false)}>
               <ImagePlus size={18} /> Загрузить изображение
             </NavLink>
-            {user && <NavLink to={routes.profile(user.username)} onClick={() => setMenuOpen(false)}>
-              <UserRound size={18} /> Профиль
-            </NavLink>}
+            {user && (
+              <NavLink to={routes.profile(user.username)} onClick={() => setMenuOpen(false)}>
+                <UserRound size={18} /> Профиль
+              </NavLink>
+            )}
           </>
-        ) : <NavLink to={routes.login} onClick={() => setMenuOpen(false)}>
-          <UserRound size={18} /> Войти
-        </NavLink>}
+        ) : (
+          <NavLink to={routes.login} onClick={() => setMenuOpen(false)}>
+            <UserRound size={18} /> Войти
+          </NavLink>
+        )}
       </nav>
 
-      <div className={s.mobileSearch}><SearchBar /></div>
+      <div className={s.mobileSearch}>
+        <SearchBar />
+      </div>
     </header>
   );
 }

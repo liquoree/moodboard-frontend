@@ -5,14 +5,19 @@ import { Button, EmptyState, ErrorState, Loading, SkeletonGrid } from '@/shared/
 import type { FeedProps } from '../types/feed.types';
 import s from './FeedView.module.scss';
 
-export function FeedView({ q, tag, authorId, mine = false }: FeedProps) {
+export function FeedView({ q, tag, authorId, mine = false, likedOnly = false, sort = 'newest' }: FeedProps) {
   const sentinel = useRef<HTMLDivElement>(null);
   const query = useInfiniteQuery({
-    queryKey: ['feed', { q, tag, authorId, mine }],
+    queryKey: ['feed', { q, tag, authorId, mine, likedOnly, sort }],
     initialPageParam: undefined as string | undefined,
-    queryFn: ({ pageParam }) => mine ? cardApi.mine(pageParam)
-      : tag ? cardApi.byTag(tag, pageParam)
-        : cardApi.list({ q, author_id: authorId, cursor: pageParam, limit: 20 }),
+    queryFn: ({ pageParam }) =>
+      likedOnly
+        ? cardApi.liked(pageParam)
+        : mine
+          ? cardApi.mine(pageParam)
+          : tag
+            ? cardApi.byTag(tag, pageParam)
+            : cardApi.list({ q, author_id: authorId, cursor: pageParam, limit: 20, sort }),
     getNextPageParam: (lastPage) => lastPage.next_cursor ?? undefined,
   });
 
@@ -22,9 +27,12 @@ export function FeedView({ q, tag, authorId, mine = false }: FeedProps) {
     const node = sentinel.current;
     if (!node || !hasNextPage || isFetchingNextPage || !('IntersectionObserver' in window)) return;
 
-    const observer = new IntersectionObserver((entries) => {
-      if (entries[0]?.isIntersecting) void fetchNextPage();
-    }, { rootMargin: '350px' });
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) void fetchNextPage();
+      },
+      { rootMargin: '350px' },
+    );
 
     observer.observe(node);
     return () => observer.disconnect();
@@ -34,13 +42,25 @@ export function FeedView({ q, tag, authorId, mine = false }: FeedProps) {
   if (query.isError && !query.data) return <ErrorState error={query.error} onRetry={() => void query.refetch()} />;
 
   const cards = query.data?.pages.flatMap((page) => page.items) ?? [];
+  if (!cards.length && likedOnly) {
+    return (
+      <EmptyState
+        title="Пока нет понравившихся карточек"
+        description="Отмечайте сердечком понравившиеся публикации — они появятся здесь."
+      />
+    );
+  }
   if (!cards.length) {
-    return <EmptyState
-      title="Пока нет изображений"
-      description={q || tag
-        ? 'По этому запросу ничего не нашлось. Попробуйте другое слово или тег.'
-        : 'Опубликуйте первую карточку, и она появится здесь.'}
-    />;
+    return (
+      <EmptyState
+        title="Пока нет изображений"
+        description={
+          q || tag
+            ? 'По этому запросу ничего не нашлось. Попробуйте другое слово или тег.'
+            : 'Опубликуйте первую карточку, и она появится здесь.'
+        }
+      />
+    );
   }
 
   return (
@@ -51,12 +71,16 @@ export function FeedView({ q, tag, authorId, mine = false }: FeedProps) {
       {query.isFetchNextPageError && (
         <div className={s.bottomError} role="alert">
           <span>Не удалось загрузить следующую страницу.</span>
-          <Button size="small" variant="outline" onClick={() => void fetchNextPage()}>Повторить</Button>
+          <Button size="small" variant="outline" onClick={() => void fetchNextPage()}>
+            Повторить
+          </Button>
         </div>
       )}
       {query.hasNextPage && !query.isFetchingNextPage && !query.isFetchNextPageError && (
         <div className={s.loadMore}>
-          <Button variant="outline" onClick={() => void fetchNextPage()}>Показать ещё</Button>
+          <Button variant="outline" onClick={() => void fetchNextPage()}>
+            Показать ещё
+          </Button>
         </div>
       )}
     </section>
