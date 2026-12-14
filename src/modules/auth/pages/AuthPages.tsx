@@ -1,8 +1,8 @@
 import { useState, type FormEvent } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
-import { Alert, Button, Field } from '../../../shared/ui';
-import { routes } from '../../../shared/config/routes.ts';
-import { useAuth } from '../context/AuthProvider.tsx';
+import { Alert, Button, Field } from '@/shared/ui';
+import { routes } from '@/shared/config/routes';
+import { useAuth } from '../context/useAuth';
 import s from './AuthPage.module.scss';
 
 type AuthMode = 'login' | 'register';

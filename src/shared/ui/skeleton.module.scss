@@ -1,0 +1,31 @@
+@use '../styles/tokens' as t;
+@use '../styles/mixins' as m;
+
+.grid { column-count: 4; column-gap: 18px; }
+.tile {
+  display: inline-block;
+  width: 100%;
+  margin-bottom: 18px;
+  overflow: hidden;
+  break-inside: avoid;
+  border: 1px solid t.$border;
+  border-radius: t.$radius-md;
+  background: white;
+}
+.media, .title, .author, .meta {
+  background: linear-gradient(90deg, #eef2f8 20%, #f8faff 50%, #eef2f8 80%);
+  background-size: 240% 100%;
+  animation: shimmer 1.8s linear infinite;
+}
+.media { aspect-ratio: 4 / 5; }
+.tile:nth-child(3n + 2) .media { aspect-ratio: 5 / 4; }
+.tile:nth-child(4n + 3) .media { aspect-ratio: 1; }
+.body { display: grid; gap: 12px; padding: 16px; }
+.title, .author, .meta { height: 12px; border-radius: 6px; }
+.title { width: 85%; height: 16px; }
+.author { width: 53%; }
+.meta { width: 68%; }
+@keyframes shimmer { to { background-position: -240% 0; } }
+@include m.desktop { .grid { column-count: 3; } }
+@include m.tablet { .grid { column-count: 2; column-gap: 14px; } .tile { margin-bottom: 14px; } }
+@media (prefers-reduced-motion: reduce) { .media, .title, .author, .meta { animation: none; } }

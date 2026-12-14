@@ -1,5 +1,6 @@
-export { AuthProvider, useAuth } from './context/AuthProvider.tsx';
-export { RequireAuth } from './components/RequireAuth.tsx';
-export { LoginPage, RegisterPage } from './pages/AuthPages.tsx';
-export type { User } from './types/user.types.ts';
-export type { LoginPayload, RegisterPayload } from './types/auth.types.ts';
+export { AuthProvider } from './context/AuthProvider';
+export { useAuth } from './context/useAuth';
+export { RequireAuth } from './components/RequireAuth';
+export { LoginPage, RegisterPage } from './pages/AuthPages';
+export type { User } from './types/user.types';
+export type { LoginPayload, RegisterPayload } from './types/auth.types';

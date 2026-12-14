@@ -1,20 +1,9 @@
-import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
+import { useCallback, useMemo, useState, type ReactNode } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { clearAccessToken, getAccessToken, saveAccessToken } from '../../../shared/api/client.ts';
-import type { User } from '../types/user.types.ts';
-import { authApi } from '../api/auth.api.ts';
-import type { LoginPayload, RegisterPayload } from '../types/auth.types.ts';
-
-type AuthContextValue = {
-  user: User | null;
-  isLoading: boolean;
-  isAuthenticated: boolean;
-  login: (payload: LoginPayload) => Promise<void>;
-  register: (payload: RegisterPayload) => Promise<void>;
-  logout: () => void;
-};
-
-const AuthContext = createContext<AuthContextValue | null>(null);
+import { clearAccessToken, getAccessToken, saveAccessToken } from '@/shared/api/client';
+import { authApi } from '../api/auth.api';
+import { AuthContext, type AuthContextValue } from './AuthContext';
+import type { LoginPayload, RegisterPayload } from '../types/auth.types';
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [token, setToken] = useState(getAccessToken);
@@ -56,10 +45,4 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }), [token, meQuery.data, meQuery.isPending, login, register, logout]);
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
-}
-
-export function useAuth(): AuthContextValue {
-  const value = useContext(AuthContext);
-  if (!value) throw new Error('useAuth must be used inside AuthProvider');
-  return value;
 }
