@@ -1,0 +1,64 @@
+@use '../../../shared/styles/tokens' as t;
+
+.tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  max-width: 100%;
+  padding: 5px;
+  margin: 2px 0 22px;
+  background: t.$blue-50;
+  border: 1px solid t.$border;
+  border-radius: 14px;
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 10px 17px;
+  border-radius: 10px;
+  color: t.$text-secondary;
+  font-size: 0.875rem;
+  font-weight: 650;
+  text-decoration: none;
+  transition:
+    background 0.18s,
+    color 0.18s,
+    box-shadow 0.18s;
+
+  &:hover {
+    background: t.$blue-100;
+    color: t.$blue-700;
+  }
+
+  &:focus-visible {
+    outline: 2px solid t.$blue-500;
+    outline-offset: 3px;
+  }
+}
+
+.active {
+  background: t.$surface;
+  box-shadow: t.$shadow-sm;
+  color: t.$blue-700;
+
+  &:hover {
+    background: t.$surface;
+  }
+}
+
+@media (max-width: 640px) {
+  .tabs {
+    display: flex;
+    margin-bottom: 18px;
+  }
+
+  .tab {
+    flex: 1;
+    padding: 10px;
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+}

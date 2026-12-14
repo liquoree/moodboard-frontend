@@ -8,7 +8,11 @@ vi.mock('@/modules/auth', () => ({
 }));
 
 function renderHeader() {
-  return render(<MemoryRouter initialEntries={['/']}><Header /></MemoryRouter>);
+  return render(
+    <MemoryRouter initialEntries={['/']}>
+      <Header />
+    </MemoryRouter>,
+  );
 }
 
 describe('Header', () => {

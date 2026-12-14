@@ -11,7 +11,8 @@ describe('API utilities', () => {
   });
 
   it('omits empty query parameters', () => {
-    expect(queryString({ limit: 20, cursor: undefined, q: '', tag: 'интерьер' }))
-      .toBe('?limit=20&tag=%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%8C%D0%B5%D1%80');
+    expect(queryString({ limit: 20, cursor: undefined, q: '', tag: 'интерьер' })).toBe(
+      '?limit=20&tag=%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%8C%D0%B5%D1%80',
+    );
   });
 });

@@ -9,7 +9,16 @@ describe('public routes', () => {
   });
 
   it('has separate URLs for mandatory catalog and personal pages', () => {
-    expect(new Set([routes.home, routes.tags, routes.upload, routes.myCards,
-      routes.collections, routes.login, routes.register]).size).toBe(7);
+    expect(
+      new Set([
+        routes.home,
+        routes.tags,
+        routes.upload,
+        routes.myCards,
+        routes.collections,
+        routes.login,
+        routes.register,
+      ]).size,
+    ).toBe(7);
   });
 });

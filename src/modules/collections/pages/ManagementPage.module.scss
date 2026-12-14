@@ -1,2 +1,66 @@
 @use '../../../shared/styles/management' as management;
 @include management.layout;
+
+.collection {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr;
+  aspect-ratio: 6 / 5;
+  min-width: 0;
+  min-height: 160px;
+  isolation: isolate;
+}
+
+.cover {
+  position: relative;
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.collectionBody {
+  position: relative;
+  grid-area: 1 / 1;
+  align-self: end;
+  z-index: 1;
+  padding: 14px 17px;
+  background: rgb(15 23 42 / 82%);
+  color: #fff;
+}
+
+.collectionTitle {
+  color: #fff;
+  margin-bottom: 5px;
+  overflow-wrap: anywhere;
+}
+
+.collectionMeta {
+  color: #e2e8f0;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .collectionBody {
+    padding: 10px 12px;
+  }
+
+  .collectionTitle {
+    font-size: 0.85rem;
+  }
+
+  .collectionMeta {
+    font-size: 0.7rem;
+  }
+}

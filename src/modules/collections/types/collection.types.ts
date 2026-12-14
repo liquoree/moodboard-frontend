@@ -8,8 +8,12 @@ export interface Collection {
   cards_count: number;
   created_at: string;
 }
-export interface CollectionsPage { items: Collection[]; total: number; limit: number; offset: number }
-
+export interface CollectionsPage {
+  items: Collection[];
+  total: number;
+  limit: number;
+  offset: number;
+}
 
 import type { Card } from '@/modules/cards';
 export interface CollectionCardsPage {

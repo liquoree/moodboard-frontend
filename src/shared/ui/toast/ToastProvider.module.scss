@@ -1,0 +1,47 @@
+@use '../../styles/tokens' as t;
+
+.toast {
+  position: fixed;
+  z-index: 210;
+  right: 24px;
+  bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(440px, calc(100vw - 32px));
+  padding: 14px 16px;
+  color: t.$text;
+  background: t.$surface;
+  border: 1px solid t.$blue-200;
+  border-radius: 14px;
+  box-shadow: t.$shadow-lg;
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.icon {
+  flex-shrink: 0;
+  color: t.$success;
+}
+.close {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-left: auto;
+  border: 0;
+  border-radius: 8px;
+  color: t.$text-secondary;
+  background: transparent;
+  &:hover {
+    background: t.$blue-50;
+  }
+}
+
+@media (max-width: 640px) {
+  .toast {
+    right: 16px;
+    bottom: 16px;
+  }
+}

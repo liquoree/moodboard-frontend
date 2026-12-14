@@ -4,7 +4,11 @@ const tokenKey = 'moodboard.access_token';
 export const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL || defaultApiUrl).replace(/\/+$/, '');
 
 export class ApiError extends Error {
-  constructor(public readonly status: number, public readonly code: string, message: string) {
+  constructor(
+    public readonly status: number,
+    public readonly code: string,
+    message: string,
+  ) {
     super(message);
     this.name = 'ApiError';
   }
@@ -54,13 +58,20 @@ export async function apiRequest<T>(path: string, options: RequestInit = {}): Pr
   if (!response.ok) {
     const body: unknown = await response.json().catch(() => null);
     const detail = body && typeof body === 'object' && 'detail' in body ? body.detail : null;
-    const code = detail && typeof detail === 'object' && 'code' in detail && typeof detail.code === 'string'
-      ? detail.code : 'request_failed';
-    const message = response.status === 401 ? 'Необходимо войти в аккаунт.'
-      : response.status === 404 ? 'Запрошенный ресурс не найден.'
-      : response.status === 409 ? 'Такие данные уже используются.'
-      : response.status === 422 ? 'Проверьте правильность заполнения формы.'
-      : `Ошибка сервера (${response.status}).`;
+    const code =
+      detail && typeof detail === 'object' && 'code' in detail && typeof detail.code === 'string'
+        ? detail.code
+        : 'request_failed';
+    const message =
+      response.status === 401
+        ? 'Необходимо войти в аккаунт.'
+        : response.status === 404
+          ? 'Запрошенный ресурс не найден.'
+          : response.status === 409
+            ? 'Такие данные уже используются.'
+            : response.status === 422
+              ? 'Проверьте правильность заполнения формы.'
+              : `Ошибка сервера (${response.status}).`;
     throw new ApiError(response.status, code, message);
   }
 

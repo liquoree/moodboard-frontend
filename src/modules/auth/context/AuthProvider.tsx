@@ -20,16 +20,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setToken(value);
   }, []);
 
-  const login = useCallback(async (payload: LoginPayload) => {
-    const response = await authApi.login(payload);
-    acceptToken(response.access_token);
-    await queryClient.invalidateQueries({ queryKey: ['auth', 'me'] });
-  }, [acceptToken, queryClient]);
+  const login = useCallback(
+    async (payload: LoginPayload) => {
+      const response = await authApi.login(payload);
+      acceptToken(response.access_token);
+      await queryClient.invalidateQueries({ queryKey: ['auth', 'me'] });
+    },
+    [acceptToken, queryClient],
+  );
 
-  const register = useCallback(async (payload: RegisterPayload) => {
-    await authApi.register(payload);
-    await login({ login: payload.email, password: payload.password });
-  }, [login]);
+  const register = useCallback(
+    async (payload: RegisterPayload) => {
+      await authApi.register(payload);
+      await login({ login: payload.email, password: payload.password });
+    },
+    [login],
+  );
 
   const logout = useCallback(() => {
     clearAccessToken();
@@ -37,12 +43,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     queryClient.clear();
   }, [queryClient]);
 
-  const value = useMemo<AuthContextValue>(() => ({
-    user: meQuery.data ?? null,
-    isLoading: Boolean(token) && meQuery.isPending,
-    isAuthenticated: Boolean(token) && Boolean(meQuery.data),
-    login, register, logout,
-  }), [token, meQuery.data, meQuery.isPending, login, register, logout]);
+  const value = useMemo<AuthContextValue>(
+    () => ({
+      user: meQuery.data ?? null,
+      isLoading: Boolean(token) && meQuery.isPending,
+      isAuthenticated: Boolean(token) && Boolean(meQuery.data),
+      login,
+      register,
+      logout,
+    }),
+    [token, meQuery.data, meQuery.isPending, login, register, logout],
+  );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

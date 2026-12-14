@@ -1,24 +1,39 @@
 @use 'tokens' as t;
 
 @mixin mobile {
-  @media (max-width: t.$breakpoint-sm) { @content; }
+  @media (max-width: t.$breakpoint-sm) {
+    @content;
+  }
 }
 
 @mixin tablet {
-  @media (max-width: t.$breakpoint-md) { @content; }
+  @media (max-width: t.$breakpoint-md) {
+    @content;
+  }
 }
 
 @mixin desktop {
-  @media (max-width: t.$breakpoint-lg) { @content; }
+  @media (max-width: t.$breakpoint-lg) {
+    @content;
+  }
 }
 
 @mixin interactive {
-  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
-  &:focus-visible { outline: 3px solid t.$blue-200; outline-offset: 3px; }
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease,
+    border-color 0.18s ease,
+    transform 0.18s ease;
+  &:focus-visible {
+    outline: 3px solid t.$blue-200;
+    outline-offset: 3px;
+  }
 }
 
 @mixin container {
   width: min(1280px, calc(100% - 64px));
   margin-inline: auto;
-  @include mobile { width: calc(100% - 32px); }
+  @include mobile {
+    width: calc(100% - 32px);
+  }
 }

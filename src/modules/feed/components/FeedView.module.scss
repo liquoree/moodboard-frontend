@@ -1,7 +1,13 @@
 @use '../../../shared/styles/tokens' as t;
 
-.sentinel { height: 1px; }
-.loadMore { display: flex; justify-content: center; padding: 22px 0; }
+.sentinel {
+  height: 1px;
+}
+.loadMore {
+  display: flex;
+  justify-content: center;
+  padding: 22px 0;
+}
 .bottomError {
   display: flex;
   flex-wrap: wrap;

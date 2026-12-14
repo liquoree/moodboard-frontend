@@ -1,4 +1,17 @@
 @use '../../../shared/styles/tokens' as t;
-.list { display: flex; flex-wrap: wrap; gap: 8px; }
-.list button { border: 0; border-radius: 9px; background: t.$blue-50; padding: 8px 11px; color: t.$blue-700; font-size: 0.8rem; }
-.list button:hover { background: t.$blue-100; }
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.list button {
+  border: 0;
+  border-radius: 9px;
+  background: t.$blue-50;
+  padding: 8px 11px;
+  color: t.$blue-700;
+  font-size: 0.8rem;
+}
+.list button:hover {
+  background: t.$blue-100;
+}
